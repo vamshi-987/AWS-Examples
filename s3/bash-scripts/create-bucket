@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+echo "== create bucket"
+# Check if at least one argument is provided
+if [ "$#" -eq 0 ]; then
+    echo "There needs to be a bucket name eg. ./create-bucket my-bucket-name"
+    exit 1
+fi
+
+BUCKET_NAME="$1"
+REGION="$(aws configure get region)"
+
+if [ -z "$REGION" ] || [ "$REGION" = "us-east-1" ]; then
+    aws s3api create-bucket --bucket "$BUCKET_NAME"
+else
+    aws s3api create-bucket \
+        --bucket "$BUCKET_NAME" \
+        --region "$REGION" \
+        --create-bucket-configuration LocationConstraint="$REGION"
+fi
