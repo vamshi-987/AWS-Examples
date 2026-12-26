@@ -1,7 +1,7 @@
 ## Create a new s3 bucket
 
 ```md
-aws s3 mb s3://checksums-examples-ab-2342
+aws s3 mb s3://checksums-examples-aws-2342
 ```
 
 ## Create a file that will we do a checksum on
@@ -20,8 +20,8 @@ md5sum myfile.txt
 ## Upload our file and look at its etag
 
 ```
-aws s3 cp myfile.txt s3://checksums-examples-ab-2342
-aws s3api head-object --bucket checksums-examples-ab-2342 --key myfile.txt
+aws s3 cp myfile.txt s3://checksums-examples-aws-2342
+aws s3api head-object --bucket checksums-examples-aws-2342 --key myfile.txt
 ```
 
 ## Lets upload a file with a different kind of checsum
